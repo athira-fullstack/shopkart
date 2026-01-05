@@ -1,0 +1,44 @@
+/* ---------- Product Name Truncation ---------- */
+.truncate-name {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+/* ---------- Responsive Adjustments ---------- */
+@media (max-width: 768px) {
+  .truncate-name {
+    max-width: 150px;
+    font-size: 0.9rem;
+    
+  }
+
+  .card-body img {
+    width: 65px;
+    height: 65px;
+  }
+
+  .badge {
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .truncate-name {
+    max-width: 120px;
+    font-size: 0.85rem;
+  }
+
+  .card-body img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .badge {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+  }
+}

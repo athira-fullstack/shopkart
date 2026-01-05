@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopKart.in - New User</title>
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/new_user.css' %}" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <!-- Logo -->
+    <div class="text-center mt-5">
+        <h2 class="fw-bold logo-text">Shopkart.in</h2>
+    </div>
+
+    <!-- New User Card -->
+    <div class="login-card mx-auto mt-3 bg-white rounded shadow-sm new-user-card">
+        <h4 class="fw-semibold mb-4">Looks like you’re new to Shopkart</h4>
+
+        <p class="new-user-contact mb-4">We don’t have an account for <b>{{ contact }}</b></p>
+        <p class="new-user-message fw-semibold">Let’s create an account using your {{ contact_type|title }}.</p>
+
+        <!-- Proceed to create account button -->
+        <a href="{% url 'signup' %}" class="btn btn-warning w-100 btn-lg fw-semibold proceed-btn">
+            Proceed to create account
+        </a>
+
+        <hr>
+
+        <!-- Already a customer -->
+        <div class="text-center mt-3">
+            <p class="small fw-bold mb-4">Already a customer?</p>
+            <a href="{% url 'password_login' %}" class="btn btn-outline-secondary w-100 btn-lg sign-in-btn mb-3">
+                Sign in
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center mt-5 small text-muted">
+        <a href="#" class="footer-link me-3">Conditions of Use</a>
+        <a href="#" class="footer-link me-3">Privacy Notice</a>
+        <a href="#" class="footer-link">Help</a>
+        <p class="mt-2 mb-0">© 2025, Shopkart.in</p>
+    </footer>
+
+    <script src="{% static 'js/new_user.js' %}"></script>
+</body>
+
+</html>

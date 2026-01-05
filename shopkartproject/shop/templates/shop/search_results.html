@@ -1,0 +1,59 @@
+{% extends 'shop/home.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/search_results.css' %}">
+
+<div class="container mt-5 pt-4 mb-5">
+  <h4 class="fw-bold mb-4">Search results for: “{{ query }}”</h4>
+
+  {% if products %}
+  <!-- ✅ Product list layout (like wishlist) -->
+  <div class="row g-3">
+    {% for product in products %}
+    <div class="col-md-6">
+      <div class="card product-card shadow-sm p-2 d-flex flex-row align-items-center">
+
+        <!-- 🖼️ Product Image -->
+        <a href="{% url 'product_detail' product.id %}">
+          <img src="{{ product.product_image.url }}" alt="{{ product.name }}" class="product-img me-3">
+        </a>
+
+        <!-- 🛍️ Product Info -->
+        <div class="flex-grow-1">
+          <h5 class="product-name mb-1">{{ product.name }}</h5>
+          <p class="text-muted small mb-2">{{ product.vendor }}</p>
+          <p class="text-success fw-semibold mb-2">₹{{ product.selling_price }}</p>
+
+         
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% else %}
+  <!-- ❌ No Results -->
+  <div class="text-center py-5">
+    <h5 class="fw-bold text-danger mb-3">No results found for “{{ query }}”</h5>
+    {% if suggestions %}
+    <p class="mb-4 fw-bold">You might like these trending products:</p>
+
+    <div class="row g-3 justify-content-center">
+      {% for product in suggestions %}
+      <div class="col-md-3 col-sm-6">
+        <div class="card shadow-sm text-center p-2">
+          <a href="{% url 'product_detail' product.id %}">
+            <img src="{{ product.product_image.url }}" class="suggest-img mb-2" alt="{{ product.name }}">
+          </a>
+          <h6 class="fw-semibold">{{ product.name|truncatechars:20 }}</h6>
+          <p class="text-success fw-bold mb-1">₹{{ product.selling_price }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

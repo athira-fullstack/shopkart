@@ -1,0 +1,703 @@
+/* ---------------- Base Reset ---------------- */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+  scroll-behavior: smooth;
+}
+
+body {
+  padding-top: 60px; /* match navbar height */
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------------- Navbar ---------------- */
+.custom-navbar {
+  background-color: #012f41da;
+  padding: 10px 0px !important;
+ 
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.nav-link {
+  color: #fff !important;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: #ffd700 !important;
+}
+
+/* Dropdown style - professional look */
+/* --- ACCOUNT DROPDOWN STYLING --- */
+.user-dropdown {
+    min-width: 220px;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 8px 0;
+    background-color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: none;
+}
+
+/* Dropdown items */
+.user-dropdown .dropdown-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    color: #333;
+    transition: all 0.3s ease;
+    font-size: 15px;
+    white-space: nowrap; /* Prevent text wrap */
+}
+
+/* Icons beside each label */
+.user-dropdown .dropdown-item i {
+    font-size: 18px;
+    width: 28px;
+    text-align: center;
+}
+
+/* Hover animation and color */
+.user-dropdown .dropdown-item:hover {
+    background-color: #f1f3f6;
+    color: #000;
+    transform: translateX(3px);
+}
+
+/* Divider styling */
+.user-dropdown hr.dropdown-divider {
+    margin: 8px 0;
+    border-top: 1px solid #e0e0e0;
+}
+
+
+/* 🌟 Flipkart-style Alert Customization */
+.custom-alert {
+  animation: fadeInDown 0.5s ease;
+  font-weight: 500;
+  padding: 12px 16px;
+}
+
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Optional: make each alert type a little softer */
+.alert-success {
+  background-color: #e8f9f1;
+  color: #0f5132;
+}
+
+.alert-warning {
+  background-color: #fff4e5;
+  color: #664d03;
+}
+
+.alert-danger,
+.alert-error {
+  background-color: #fdecea;
+  color: #842029;
+}
+
+.alert-info {
+  background-color: #e7f3fe;
+  color: #084298;
+}
+/* 📱 Responsive alert fix for small screens (e.g., iPhone SE) */
+@media (max-width: 400px) {
+  .custom-alert {
+    font-size: 14px;       /* slightly smaller text */
+    padding: 10px 12px;    /* tighter padding */
+    border-radius: 8px;    /* softer corners */
+  }
+
+  .custom-alert i {
+    font-size: 1rem;       /* smaller icon */
+    margin-right: 6px;
+  }
+
+  .btn-close {
+    transform: scale(0.8); /* smaller close button */
+  }
+}
+
+form[role="search"] input {
+  width: 600px;
+  transition: width 0.3s ease;
+}
+
+form[role="search"] input:focus {
+  width: 610px;
+}
+
+.product-section {
+  border-radius: 10px;
+}
+
+.section-title {
+  font-size: 1.4rem;
+  border-left: 5px solid #007bff;
+  padding-left: 10px;
+  margin-bottom: 20px;
+}
+
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 10px;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.product-img {
+  height: 150px;
+  object-fit: contain;
+  padding: 10px;
+}
+
+.product-name {
+  font-size: 0.9rem;
+  color: #333;
+  margin-top: 5px;
+}
+
+@media (max-width: 576px) {
+  .product-img {
+    height: 120px;
+  }
+  .section-title {
+    font-size: 1.1rem;
+  }
+}
+
+
+
+
+/* Logout styling */
+.logout-item {
+    font-weight: 600;
+    color: #dc3545 !important;
+}
+
+.logout-item i {
+    color: #dc3545;
+}
+
+/* Custom color for specific icons */
+.text-pink {
+    color: #ff4081;
+}
+
+/* --- RESPONSIVE TWEAKS --- */
+
+/* For medium screens (tablets) */
+@media (max-width: 991.98px) {
+    .user-dropdown {
+        min-width: 200px;
+    }
+    .user-dropdown .dropdown-item {
+        font-size: 14px;
+        padding: 9px 12px;
+    }
+}
+
+/* For small screens (phones like iPhone SE, < 576px) */
+@media (max-width: 575.98px) {
+    .user-dropdown {
+        min-width: 180px;
+        border-radius: 8px;
+    }
+
+    .user-dropdown .dropdown-item {
+        font-size: 13.5px;
+        padding: 8px 10px;
+    }
+
+    .user-dropdown .dropdown-item i {
+        font-size: 16px;
+        width: 24px;
+    }
+
+    /* Dropdown fits screen width on small devices */
+    .navbar .dropdown-menu {
+        position: absolute !important;
+        right: 10px;
+        left: auto;
+        width: auto;
+    }
+}
+/* 📱 Fix Navbar Layout for Small Devices */
+@media (max-width: 992px) {
+
+  /* Make collapsed content vertical */
+  .navbar-collapse {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Make the search bar full width */
+  .navbar-collapse form[role="search"] {
+    width: 100%;
+    margin: 10px 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Make search input responsive */
+  .navbar-collapse form[role="search"] input {
+    width: 90%;
+    max-width: 400px;
+    margin-right: 8px;
+  }
+
+  /* Center all nav items below */
+  .navbar-collapse .navbar-nav {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  /* Add spacing between items */
+  .navbar-collapse .navbar-nav .nav-item {
+    margin: 6px 0;
+  }
+}
+
+
+/* ---------------- Category Section ---------------- */
+.category-section {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.category-card {
+  background: #fff;
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.category-image img {
+  width: 100%;
+  height: 80px;
+  object-fit: contain;
+}
+
+.category-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #012f41;
+}
+
+/* ---------------- Search Bar ---------------- */
+.search-bar {
+  max-width: 600px;
+  width: 100%;
+}
+
+.search-input {
+  border-radius: 8px;
+  background-color: #f0f5ff;
+  border: 1px solid #ccc;
+}
+
+/* ---------------- Carousel ---------------- */
+.carousel {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.carousel-item img {
+  height: 80vh;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  overflow: hidden;
+}
+/* ---------------- Carousel ---------------- */
+.carousel {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 80vh;
+  object-fit: cover;
+  object-position: center;
+  overflow: hidden;
+  transition: transform 0.5s ease-in-out;
+}
+
+/* Smooth zoom effect on slide */
+.carousel-item img:hover {
+  transform: scale(1.02);
+}
+
+/* 📱 Responsive fixes for small devices */
+@media (max-width: 768px) {
+  .carousel-item img {
+    height: 50vh; /* shorter height for tablets and small screens */
+    object-fit: contain; /* show full image without cropping */
+    padding: 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .carousel-item img {
+    height: 40vh; /* adjust for phones like iPhone SE */
+    object-fit: contain; /* make sure full image is visible */
+    padding: 5px;
+  }
+}
+
+
+/* ---------------- Fonts ---------------- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Pacifico&display=swap');
+
+/* ---------------- Banner Section ---------------- */
+.banner {
+  padding: 90px 20px 100px;
+  background: linear-gradient(180deg, #ffad33 0%, #ff6600 100%);
+  text-align: center;
+  color: black !important;
+  overflow: hidden;
+  margin-left: 50px !important;
+}
+
+.banner-subtitle {
+  font-size: 38px;
+  margin: 0;
+  font-weight: bold;
+  font-family: 'Montserrat', sans-serif;
+  color: black !important;
+  word-break: keep-all; /* prevent mid-word break */
+  white-space: normal; /* allow wrapping */
+  line-height: 1.2;
+}
+
+.banner-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 73px;
+  margin: 10px 0 40px;
+  color: black !important;
+  word-break: keep-all; /* prevent mid-word break */
+  white-space: normal; /* allow wrapping */
+}
+
+
+/* ---------------- Brand Label ---------------- */
+.brand-label {
+  background: linear-gradient(90deg, #fff8e6 0%, #ffffff 50%, #fff8e6 100%);
+  color: #000;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 42px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 18px 60px;
+  border-radius: 50px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  display: inline-block;
+  white-space: nowrap;/*prevent line break*/
+}
+
+@keyframes flicker {
+  0% {
+    transform: translateX(-50%) scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scaleY(0.85);
+    opacity: 0.85;
+  }
+}
+
+/* ---------------- Product Cards ---------------- */
+.product-card {
+  border: 2px solid #f4d03f;
+  border-radius: 10px;
+  background: #fffbe6;
+  transition: 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.product-card img {
+  height: 160px;
+  object-fit: contain;
+}
+
+.price {
+  color: #d35400;
+  font-weight: 600;
+}
+
+/* ---------------- iQOO / Samsung Heading Row ---------------- */
+.iqoo-heading-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: nowrap; /* Prevent items to next line */
+  margin-bottom: 60px;
+  overflow: visible;/* make flames visible */
+}
+
+/* ---------------- Diya ---------------- */
+.diya {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0; /* Prevent from shrinking */
+  overflow: visible;/*make sure flame not cut */
+}
+
+.flame {
+  position: absolute;
+  top: -10px; /* raise flame up */
+  left: 50%;
+  width: 16px;
+  height: 28px;
+  background: radial-gradient(circle at 50% 20%, #fffad1 0%, #ffd75f 40%, #ff8800 100%);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: flicker 0.18s infinite alternate ease-in-out;
+  box-shadow: 0 0 15px rgba(255, 200, 60, 0.8);
+  z-index: 2;
+}
+
+.bowl {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 40px;
+  background: radial-gradient(ellipse at center, #c27018 0%, #8b3a02 70%, #5a2400 100%);
+  border-radius: 80px 80px 20px 20px / 100px 100px 20px 20px;
+  box-shadow: inset 0 -5px 8px rgba(255, 180, 80, 0.6);
+}
+
+.diya::after {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(255, 200, 80, 0.4), transparent 70%);
+  filter: blur(10px);
+  z-index: 1;
+}
+
+/* ---------------- Responsive Fixes ---------------- */
+@media (max-width: 768px) {
+
+  .banner{
+    padding: 60px 10px 80px;
+    margin-left: 0 !important; /* remove extra left margin */
+  }
+
+  .banner-subtitle{
+    font-size: 26px; /* smaller subtitle font*/
+  }
+  .banner-title{
+    font-size: 48px; /* smaller title font */
+    
+  }
+
+  .iqoo-heading-row {
+    gap: 20px;
+    flex-wrap: nowrap;
+   
+  }
+
+  .diya {
+    width: 50px;/* smaller DIA */
+    height: 50px;
+  }
+
+  .flame {
+    width: 10px;
+    height: 20px;
+    top: -6px; /* keep visible */
+  }
+
+  .bowl {
+    width: 50px;
+    height: 25px;
+  }
+
+  .brand-label {
+    font-size: 24px;
+    padding: 8px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .banner{
+    padding: 40px 8px 60px;
+    
+  }
+
+  .banner-subtitle{
+    font-size: 20px; /* smaller subtitle font*/
+    line-height: 1.3;
+    word-wrap: break-word; /* allow breaking properly on small screens */
+    
+  }
+  .banner-title{
+    font-size: 36px; /* smaller title font */
+    
+  }
+  .iqoo-heading-row {
+    flex-wrap: nowrap;
+    gap: 15px;
+  }
+
+  .diya {
+    width: 40px;
+    height: 40px;
+  }
+
+  .flame {
+    width: 8px;
+    height: 16px;
+    top: -5px; /* keep visible */
+  }
+
+  .bowl {
+    width: 40px;
+    height: 20px;
+  }
+
+  .brand-label {
+    font-size:18px;
+    padding: 6px 15px;
+  }
+}
+.product-card {
+  position: relative;
+  transition: all 0.3s ease-in-out;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #fff;
+  padding: 0.5rem;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.best-seller-tag {
+  top: 10px;
+  left: 10px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  border-radius: 5px;
+}
+
+
+
+.product-name {
+  font-size: 1.2rem !important; /* slightly bigger */
+  color: #212529;
+}
+
+.product-img {
+  max-height: 225px !important; /* increase desktop image height */
+  object-fit: contain;
+}
+
+.rating .star {
+  color: rgb(255, 123, 0); /* golden stars */
+  font-size: 1.8rem !important; /* slightly bigger */
+}
+
+@media (min-width: 992px) { /* desktop */
+  .product-card {
+    padding: 1rem;
+  }
+
+  .product-name {
+    font-size: 1.05rem;
+  }
+
+  .product-img {
+    max-height: 250px;
+  }
+
+  .rating .star {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .product-card img {
+    padding: 1rem;
+  }
+}
+
+.offer-badge {
+  position: absolute;      /* same as Bestseller */
+  top: 10px;
+  left: 10px;             /* same corner as Bestseller */
+  color: #fff;
+  padding: 7px 11px;      /* same as Bestseller */
+  border-radius: 5px;     /* same rounded style */
+  font-size: 1rem;
+  font-weight: bold;
+  z-index: 2;
+  white-space: nowrap;     /* prevents text wrapping */
+  display: inline-block;   /* shrink to content width */
+}
+
+.limited-deal-badge {
+  display: inline-block;
+  color: #fff;
+  padding: 7px 3px;
+  border-radius: 4px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 4px; /* spacing below stars */
+  white-space: nowrap;
+}
+

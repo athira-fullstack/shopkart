@@ -1,0 +1,40 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ShopKart.in{% endblock %}</title>
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/login.css' %}" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="bg-light">
+
+    <!-- Logo -->
+    <div class="text-center mt-5">
+        <h2 class="fw-bold logo-text">Shopkart.in</h2>
+    </div>
+
+    <!-- Card container -->
+    <div class="login-card mx-auto mt-3 p-4 bg-white rounded shadow-sm" style="max-width:480px; min-height:500px;">
+        {% block card_content %}
+        <!-- Page-specific content goes here -->
+        {% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center mt-5 small text-muted">
+        <a href="#" class="text-decoration-none me-3">Conditions of Use</a>
+        <a href="#" class="text-decoration-none me-3">Privacy Notice</a>
+        <a href="#" class="text-decoration-none">Help</a>
+        <p class="mt-2 mb-0">© 2025, Shopkart.in</p>
+    </footer>
+
+    <script src="{% static 'js/login.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

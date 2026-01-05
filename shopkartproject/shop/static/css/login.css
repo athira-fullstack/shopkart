@@ -1,0 +1,219 @@
+/* ----------------------------------------------------------
+   General Page Styles
+---------------------------------------------------------- */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+/* Logo text at top */
+.logo-text {
+    font-size: 2rem;
+    color: #232f3e;
+    letter-spacing: 0.5px;
+}
+
+/* ----------------------------------------------------------
+   Login Card
+---------------------------------------------------------- */
+.login-card {
+    width: 360px;             /* card width */
+    border: 1px solid #ddd;   /* light border */
+    border-radius: 8px;       /* rounded corners */
+    background-color: #fff;   /* white background */
+}
+
+/* Large button and input sizes */
+.btn-lg {
+    font-size: 1rem;          /* button text size */
+    font-weight: 600;         /* bold text */
+    
+}
+.btn{
+    border-radius: 20px !important;
+}
+
+.form-label {
+    font-size: 0.95rem;       /* label text size */
+    font-weight: 500;
+}
+
+.form-control-lg {
+    font-size: 1rem;          /* input text size */
+    padding: 0.6rem;          /* input inner spacing */
+    border-radius:5px;       /* rounded input edges */
+}
+
+/* ----------------------------------------------------------
+   Footer Links
+---------------------------------------------------------- */
+footer {
+    margin-top: 4rem;         /* space above footer */
+    color: #555;
+}
+
+footer a {
+    color: #007185;           /* link color */
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline !important;
+}
+
+
+
+/* ----------------------------------------------------------
+   Responsive Media Queries
+   Adjust layout for all screen sizes
+---------------------------------------------------------- */
+
+/* Extra small devices (up to 375px width) */
+@media (max-width: 375px) {
+    .logo-text {
+        font-size: 1.5rem;    /* smaller logo text */
+    }
+
+    .login-card {
+        width: 90%;           /* card width for small screens */
+        margin: 0 auto;       /* center align */
+        padding: 1.2rem;      /* inner spacing */
+    }
+
+    .btn-lg,
+    .form-control-lg {
+        font-size: 0.9rem;    /* smaller font in buttons and inputs */
+        padding: 0.6rem;
+    }
+
+    footer {
+        font-size: 0.75rem;   /* smaller footer text */
+        margin-top: 2rem;
+    }
+}
+
+/* Small devices (376px–575px) */
+@media (min-width: 376px) and (max-width: 575px) {
+    .login-card {
+        width: 85%;           /* card width */
+        padding: 1.5rem;
+    }
+
+    .logo-text {
+        font-size: 1.8rem;    /* logo text size */
+    }
+
+    .btn-lg,
+    .form-control-lg {
+        font-size: 0.95rem;
+    }
+
+    footer {
+        font-size: 0.8rem;
+    }
+}
+
+/* Medium devices (576px–767px) */
+@media (min-width: 576px) and (max-width: 767px) {
+    .login-card {
+        width: 70%;           /* card width */
+    }
+
+    .logo-text {
+        font-size: 1.9rem;
+    }
+}
+
+/* Large devices (768px–991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+    .login-card {
+        width: 60%;           /* card width */
+    }
+
+    .logo-text {
+        font-size: 2rem;
+    }
+}
+
+/* Extra large devices (992px and above) */
+@media (min-width: 992px) {
+    .login-card {
+        width: 360px;         /* default card width for large screens */
+    }
+
+    .logo-text {
+        font-size: 2rem;
+    }
+}
+
+/* Input invalid style */
+.is-invalid {
+    border-color: #c40000 !important;
+    box-shadow: 0 0 4px rgba(196,0,0,0.4);
+}
+
+/* Error message */
+.error-message {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #c40000;
+    transition: opacity 0.2s ease-in-out;
+}
+
+/* Red circle with exclamation mark */
+.error-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #c40000;
+    color: #fff;
+    font-weight: bold;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    margin-right: 8px;
+    font-size: 0.85rem;
+}
+
+/* Error text */
+.error-text {
+    color: #c40000;
+}
+
+/* Remove browser validation icon */
+input:invalid,
+input:required:invalid {
+    box-shadow: none !important;
+}
+input::-webkit-validation-bubble,
+input::-webkit-inner-spin-button,
+input::-webkit-clear-button {
+    display: none !important;
+}
+
+/* Close button */
+.input-wrapper { position: relative; }
+.clear-btn {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    background: #ddd;
+    border: none;
+    font-size: 1.4rem;
+    font-weight: bold;
+    line-height: 1;
+    padding: 0 6px;
+    cursor: pointer;
+    border-radius: 50%;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.clear-btn:hover {
+    background: #bbb;
+}

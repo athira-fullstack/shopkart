@@ -1,0 +1,236 @@
+/* ===============================
+   Electronics Product Detail Layout
+   (Extends the same base design as mobiles)
+================================== */
+
+/* ---- LEFT SECTION: Image + Buttons ---- */
+.left-section {
+  position: sticky;
+  top: 10px;
+  align-self: flex-start;
+  text-align: center;
+}
+
+.left-section img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Wishlist Button */
+.wishlist-btn {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  background-color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.wishlist-btn i {
+  font-size: 18px;
+  color: #555;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.wishlist-btn.active i {
+  color: red;
+  transform: scale(1.3);
+}
+
+/* Buy Now & Add to Cart Buttons */
+.buy-now-btn,
+.add-to-cart-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  min-width: 200px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  
+}
+
+.buy-now-btn {
+  background-color: #ff7f0f;
+}
+
+.buy-now-btn:hover {
+  background-color: #e56f0c;
+}
+
+.add-to-cart-btn {
+  background-color: #f5c000;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #e0b500;
+}
+
+.buy-now-btn i,
+.add-to-cart-btn i {
+  font-size: 20px;
+}
+
+/* Make buttons appear side-by-side evenly */
+.d-flex.justify-content-center.flex-wrap {
+  gap: 12px;
+}
+
+/* ---- RIGHT SECTION ---- */
+.right-section {
+  max-height: 85vh;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.right-section::-webkit-scrollbar {
+  width: 6px;
+}
+.right-section::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 4px;
+}
+
+/* ---- CARD + SECTION STYLING ---- */
+.section-card {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.05);
+}
+
+.section-heading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #212121;
+  border-bottom: 2px solid #f2f2f2;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+  text-transform: capitalize;
+}
+
+/* Key-value pairs for specifications */
+.spec-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.spec-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #f6f6f6;
+  font-size: 15px;
+}
+
+.spec-list li:last-child {
+  border-bottom: none;
+}
+
+.spec-list strong {
+  font-weight: 600;
+  color: #333;
+}
+
+/* ---- Typography ---- */
+.text-secondary {
+  color: #666 !important;
+}
+
+.price-section .h4 {
+  font-size: 1.6rem;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 991.98px) {
+  .left-section {
+    position: static;
+    margin-bottom: 20px;
+  }
+  .right-section {
+    max-height: unset;
+    overflow-y: visible;
+  }
+  .buy-now-btn,
+  .add-to-cart-btn {
+    width: 100%;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .wishlist-btn {
+    top: 8px;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .section-heading {
+    font-size: 1.1rem;
+  }
+
+  .section-card {
+    padding: 15px;
+  }
+
+  .spec-list li {
+    font-size: 14px;
+  }
+}
+/* Make both buttons stay side by side on desktop */
+.buy-cart-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+/* Prevent form from taking full width */
+.cart-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  margin: 0;
+}
+
+/* Keep both buttons equal width */
+.buy-now-btn,
+.add-to-cart-btn {
+  flex: 1 1 48%;
+  max-width: 48%;
+}
+
+/* On small screens, stack vertically */
+@media (max-width: 575.98px) {
+  .buy-cart-section {
+    flex-wrap: wrap;
+  }
+
+  .buy-now-btn,
+  .add-to-cart-btn {
+    width: 100%;
+    max-width: 100%;
+  }
+}

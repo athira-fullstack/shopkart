@@ -1,0 +1,227 @@
+/* Make product name wrap neatly but not break layout */
+ 
+/* Keep Remove button always aligned to the right */
+.remove-form {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* If product is out of stock, show badge clearly */
+.badge.bg-danger {
+  font-size: 0.8rem;
+  padding: 5px 8px;
+  margin-top: 5px;
+  display: inline-block;
+}
+
+/* Make layout responsive */
+@media (max-width: 576px) {
+  .card-body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .remove-form {
+    width: 100%;
+    justify-content: flex-end;
+    margin-top: 10px;
+  }
+
+  .product-info h5 {
+    max-width: 100%;
+  }
+}
+/* 🌟 General Card Styling */
+.card {
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* 🖼️ Product image spacing */
+.card-img-top {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* 🧮 Quantity control layout */
+form.d-flex.align-items-center {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ➕➖ Buttons */
+.btn-outline-secondary.btn-sm {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease-in-out;
+  border: 1px solid #ccc;
+}
+
+.btn-outline-secondary.btn-sm:hover {
+  background-color: #198754;
+  color: #fff;
+  border-color: #198754;
+}
+
+
+/* 🔢 Quantity number */
+form.d-flex.align-items-center span {
+  width: 35px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  margin: 0 8px;
+}
+
+/* 🗑️ Remove button styling */
+.btn-outline-danger.btn-sm {
+  font-size: 14px;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+/* 🧾 Cart total section */
+.text-center.mt-4 h5 {
+  font-weight: 600;
+  color: #333;
+}
+
+.btn-success.mt-3 {
+  font-size: 16px;
+  padding: 10px 0;
+  border-radius: 8px;
+}
+
+/* 🛒 Empty cart section */
+.text-center.py-5 h4 {
+  color: #555;
+}
+/* 🧮 Fix quantity controls alignment */
+.quantity-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  margin-top: 6px;
+}
+
+/* Make sure the quantity controls don't break lines */
+.quantity-wrapper form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Ensure the plus/minus buttons stay centered */
+.quantity-wrapper button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.quantity-wrapper button:hover {
+  background-color: #198754;
+  color: #fff;
+  border-color: #198754;
+}
+
+/* Quantity number box */
+.quantity-wrapper span {
+  width: 35px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* 🧱 Prevent long product names from pushing quantity */
+.product-info {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+
+/* 📱 Responsive Fixes */
+@media (max-width: 768px) {
+  .quantity-wrapper {
+    margin-top: 10px;
+  }
+
+  
+}
+/* 💳 Checkout Section */
+.checkout-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  background-color: #fff;
+  transition: all 0.2s ease-in-out;
+}
+
+.checkout-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.checkout-card h5 {
+  color: #222;
+  letter-spacing: 0.5px;
+}
+
+.checkout-card .price-info span {
+  color: #444;
+}
+
+/* ✅ Proceed Button */
+.proceed-btn {
+  background-color: #198754;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 0;  /* 👈 reduced height */
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.proceed-btn:hover {
+  background-color: #157347;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Disabled state */
+.proceed-btn:disabled {
+  background-color: #ccc;
+  border: none;
+  cursor: not-allowed;
+  color: #666;
+  box-shadow: none;
+}
+
+/* 📱 Responsive fix */
+@media (max-width: 991.98px) {
+  .checkout-card {
+    margin-top: 20px;
+  }
+}

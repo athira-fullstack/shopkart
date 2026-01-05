@@ -1,0 +1,74 @@
+/* register.css */
+
+/* Card */
+.register-card {
+    width: 460px;
+    max-width: 90%;
+    padding: 2rem 2.2rem;
+    border-radius: 15px;
+}
+
+/* Logo */
+.logo-text {
+    font-size: 2rem;
+}
+
+/* Input spacing */
+input.form-control-lg {
+    margin-top: 5px;
+}
+
+/* Alert */
+.alert-icon {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* Already customer */
+.already-customer {
+    font-weight: 700;
+    color: #333333;
+    margin-bottom: 10px;
+}
+
+/* Footer links */
+.footer-link {
+    text-decoration: none;
+    color: #6c757d;
+}
+
+.footer-link:hover {
+    color: #495057;
+    text-decoration: none;
+}
+.sign-in-btn,
+.create-btn{
+     padding: 0.5rem 1rem;   /* slightly less padding than default */
+    border-radius: 25px;    /* soft rounded corners */
+    font-weight: 600;
+}
+/* Footer */
+footer {
+    margin-top: 40px;
+    color: #555;
+}
+
+footer {
+    margin-top: 4rem;         /* space above footer */
+    color: #555;
+}
+
+footer a {
+    color: #007185;           /* link color */
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline !important;
+}
+
+#passwordAlert {
+    font-size: 0.9rem;
+}
+
+

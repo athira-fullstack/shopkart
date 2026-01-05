@@ -1,0 +1,64 @@
+/* new_user.css */
+
+/* Logo */
+.logo-text {
+    font-size: 2rem;
+}
+
+/* New User Card */
+.new-user-card {
+    width: 460px;       /* slightly bigger */
+    max-width: 90%;
+    padding: 2rem 2.2rem;  /* reduce padding a little for buttons */
+    border-radius: 15px;    /* softer, card-like corners */
+}
+
+/* New User Text */
+.new-user-contact {
+    font-size: 1.1rem;
+    color: #444444;
+    margin-bottom: 12px;
+}
+
+.new-user-message {
+    font-size: 1rem;
+    color: #555555;
+    margin-bottom: 18px;
+}
+
+/* Buttons */
+.proceed-btn,
+.sign-in-btn {
+    padding: 0.5rem 1rem;   /* slightly less padding than default */
+    border-radius: 25px;    /* soft rounded corners */
+    font-weight: 600;
+}
+
+/* Already customer text */
+.already-customer {
+    font-weight: 700;
+    color: #333333;
+    margin-bottom: 10px;
+}
+
+/* Footer */
+footer {
+    margin-top: 40px;
+    color: #555;
+}
+
+footer {
+    margin-top: 4rem;         /* space above footer */
+    color: #555;
+}
+
+footer a {
+    color: #007185;           /* link color */
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline !important;
+}
+
+

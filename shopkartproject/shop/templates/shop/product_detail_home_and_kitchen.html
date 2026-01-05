@@ -1,0 +1,103 @@
+{% extends 'shop/product_detail_base.html' %}
+{% load static %}
+
+{% block specifications %}
+<div class="section-card">
+
+  <!-- 🏠 Product Description -->
+  <h6 class="section-heading">Product Description</h6>
+  <p class="text-secondary mb-2">
+    Make your home tasks effortless with this high-performance home appliance designed for modern living.
+  </p>
+  <p class="text-secondary mb-2">
+    Perfect blend of energy efficiency and durability — crafted to save time and deliver convenience.
+  </p>
+
+  <!-- 🚚 Delivery & Highlights -->
+  <h6 class="section-heading mt-4">Delivery & Highlights</h6>
+  <ul class="list-unstyled spec-list">
+    <li class="border-bottom-light py-1">
+      <strong>Delivery by:</strong> {{ delivery_date|default:"Tomorrow" }}
+    </li>
+    <li class="border-bottom-light py-1">
+      <strong>Highlights:</strong>
+      {{ highlights|join:", "|default:"Energy-efficient motor, Fast drying, Low noise" }}
+    </li>
+    <li class="border-bottom-light py-1">
+      <strong>Seller:</strong> {{ seller|default:"HomePro Appliances" }}
+    </li>
+  </ul>
+
+  <!-- ⚙️ General Specifications -->
+  <h6 class="section-heading mt-4">General</h6>
+  <ul class="list-unstyled spec-list">
+    <li class="border-bottom-light py-1">
+      <strong>Brand:</strong> {{ product.brand|default:"HomePro" }}
+    </li>
+    <li class="border-bottom-light py-1">
+      <strong>Type:</strong> {{ product.type|default:product.category.name }}
+    </li>
+    <li class="border-bottom-light py-1">
+      <strong>Model:</strong> {{ product.model|default:"HWM4500X" }}
+    </li>
+    <li class="border-bottom-light py-1">
+      <strong>Color:</strong> {{ product.color|default:"White" }}
+    </li>
+  </ul>
+
+  <!-- ⚡ Category-Specific Performance Features -->
+  {% if product.category.name|lower == "washing machine" %}
+  <h6 class="section-heading mt-4">Performance Features (Washing Machine)</h6>
+  <ul class="list-unstyled spec-list">
+    <li class="border-bottom-light py-1"><strong>Motor Type:</strong> {{ product.motor_type|default:"Powerful Inverter Motor" }}</li>
+    <li class="border-bottom-light py-1"><strong>Wash Programs:</strong> {{ product.wash_programs|default:"Quick Wash, Heavy Wash, Eco Wash" }}</li>
+    <li class="border-bottom-light py-1"><strong>Dry Option:</strong> {{ product.dry_option|default:"Air Dry Technology" }}</li>
+  </ul>
+
+  {% elif product.category.name|lower == "refrigerator" %}
+  <h6 class="section-heading mt-4">Cooling Features (Refrigerator)</h6>
+  <ul class="list-unstyled spec-list">
+    <li class="border-bottom-light py-1"><strong>Capacity:</strong> {{ product.capacity|default:"500 L" }}</li>
+    <li class="border-bottom-light py-1"><strong>Cooling Type:</strong> {{ product.cooling_type|default:"Frost Free" }}</li>
+    <li class="border-bottom-light py-1"><strong>Compressor Type:</strong> {{ product.compressor_type|default:"Inverter Compressor" }}</li>
+    <li class="border-bottom-light py-1"><strong>Energy Rating:</strong> {{ product.energy_rating|default:"4 Star" }}</li>
+  </ul>
+
+  {% elif product.category.name|lower == "air conditioner" or product.category.name|lower == "ac" %}
+  <h6 class="section-heading mt-4">Performance Features (Air Conditioner)</h6>
+  <ul class="list-unstyled spec-list">
+    <li class="border-bottom-light py-1"><strong>Capacity:</strong> {{ product.capacity|default:"1.5 Ton" }}</li>
+    <li class="border-bottom-light py-1"><strong>Cooling Capacity:</strong> {{ product.cooling_capacity|default:"5100 W" }}</li>
+    <li class="border-bottom-light py-1"><strong>Compressor Type:</strong> {{ product.compressor_type|default:"Rotary Inverter" }}</li>
+    <li class="border-bottom-light py-1"><strong>Air Filter:</strong> {{ product.air_filter|default:"Anti Dust Filter" }}</li>
+  </ul>
+
+  {% elif product.category.name|lower == "microwave" %}
+  <h6 class="section-heading mt-4">Cooking Features (Microwave)</h6>
+  <ul class="list-unstyled spec-list">
+    <li class="border-bottom-light py-1"><strong>Capacity:</strong> {{ product.capacity|default:"30 L" }}</li>
+    <li class="border-bottom-light py-1"><strong>Control Type:</strong> {{ product.control_type|default:"Touch Keypad" }}</li>
+    <li class="border-bottom-light py-1"><strong>Cooking Modes:</strong> {{ product.cooking_modes|default:"Grill, Convection, Defrost" }}</li>
+  </ul>
+
+  {% else %}
+  <h6 class="section-heading mt-4">Performance Features</h6>
+  <ul class="list-unstyled spec-list">
+    <li class="border-bottom-light py-1"><strong>Performance:</strong> {{ product.performance|default:"High efficiency with durable components" }}</li>
+  </ul>
+  {% endif %}
+
+  <!-- 🧾 Warranty -->
+  <h6 class="section-heading mt-4">Warranty</h6>
+  <ul class="list-unstyled spec-list">
+    <li class="border-bottom-light py-1"><strong>Warranty Summary:</strong> {{ product.warranty|default:"2 Years Comprehensive Warranty" }}</li>
+    <li class="border-bottom-light py-1"><strong>Covered in Warranty:</strong> {{ product.covered|default:"Motor, Compressor, and Electrical Components" }}</li>
+    <li class="border-bottom-light py-1"><strong>Not Covered in Warranty:</strong> {{ product.not_covered|default:"Physical Damage, Water Leakage" }}</li>
+  </ul>
+
+</div>
+{% endblock %}
+
+{% block extra_styles %}
+<link rel="stylesheet" href="{% static 'css/product_detail_home.css' %}">
+{% endblock %}

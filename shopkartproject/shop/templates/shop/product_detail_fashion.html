@@ -1,0 +1,34 @@
+{% extends 'shop/product_detail_base.html' %}
+{% load static %}
+
+{% block specifications %}
+<div class="section-card">
+  <h6 class="section-heading">Select Size</h6>
+  <div class="size-selector d-flex gap-2 flex-wrap mb-3">
+    <button class="size-btn">S</button>
+    <button class="size-btn">M</button>
+    <button class="size-btn">L</button>
+    <button class="size-btn">XL</button>
+    <button class="size-btn">XXL</button>
+  </div>
+
+  <h6 class="section-heading">Product Description</h6>
+  <p class="text-secondary mb-2">Effortless style that blends classic and modern aesthetics.</p>
+  <p class="text-secondary mb-2">Tailored for comfort and crafted with care — perfect for every occasion.</p>
+  <p class="text-secondary mb-2">Wardrobe essential offering timeless appeal and everyday practicality.</p>
+
+  <h6 class="section-heading mt-3">Fashion Details</h6>
+  <ul class="list-unstyled spec-list">
+    <li class="border-bottom-light py-1"><strong>Brand:</strong> Levi's</li>
+    <li class="border-bottom-light py-1"><strong>Material:</strong> 100% Cotton</li>
+    <li class="border-bottom-light py-1"><strong>Fit:</strong> Regular Fit</li>
+    <li class="border-bottom-light py-1"><strong>Pattern:</strong> Solid</li>
+    <li class="border-bottom-light py-1"><strong>Color:</strong> Blue</li>
+    <li class="border-bottom-light py-1"><strong>Occasion:</strong> Casual</li>
+  </ul>
+</div>
+{% endblock %}
+
+{% block extra_styles %}
+<link rel="stylesheet" href="{% static 'css/product_detail_fashion.css' %}">
+{% endblock %}

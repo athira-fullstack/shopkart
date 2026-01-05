@@ -1,0 +1,72 @@
+{% extends 'shop/home.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5 pt-4">
+    <h4 class="fw-bold mb-5 text-dark">
+        My Wishlist <span class="text-muted">({{ wishlist_items|length }} items)</span>
+    </h4>
+
+    {% if wishlist_items %}
+    <div class="row g-3">
+        {% for item in wishlist_items %}
+        <div class="col-12">
+            <div class="card shadow-sm border-0 rounded wishlist-card">
+                <div class="row g-0 align-items-center">
+                    <!-- Product Image -->
+                    <div class="col-md-3 text-center">
+                        <a href="{% url 'product_detail' item.product.id %}">
+                            <img src="{{ item.product.product_image.url }}"
+                                class="img-fluid rounded-start p-2 wishlist-img" alt="{{ item.product.name }}">
+                        </a>
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="col-md-6">
+                        <div class="card-body">
+                            <h5 class="card-title fw-semibold text-dark mb-1">
+                                {{ item.product.name }}
+                            </h5>
+                            <p class="mb-2">
+                                <span class="fw-bold text-success">₹{{ item.product.selling_price }}</span>
+                                &nbsp;
+                                <span class="text-muted text-decoration-line-through">
+                                    ₹{{ item.product.original_price }}
+                                </span>
+                                &nbsp;
+                                <span class="text-danger">{{ item.product.offer_percent|default:"10" }}% off</span>
+                            </p>
+                            <p class="text-muted small mb-0">
+                                Added on: {{ item.added_on|date:"M d, Y" }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="col-md-3 text-center">
+                        <div class="d-flex flex-column align-items-center gap-2 p-3">
+                            <button class="btn btn-outline-danger w-100 rounded-pill shadow-sm remove-wishlist"
+                                data-product-id="{{ item.product.id }}">
+                                <i class="bi bi-trash"></i> Remove
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <div class="text-center my-5">
+        <img src="{% static 'images/empty_wishlist.png' %}" alt="Empty Wishlist" class="img-fluid mb-3"
+            style="max-width: 180px;">
+        <h5 class="text-muted">Your wishlist is empty</h5>
+        <a href="{% url 'home' %}" class="btn btn-primary mt-3 px-4 rounded-pill">Continue Shopping</a>
+    </div>
+    {% endif %}
+</div>
+
+<link rel="stylesheet" href="{% static 'css/wishlist.css' %}">
+<script src="{% static 'js/wishlist.js' %}"></script>
+{% endblock %}

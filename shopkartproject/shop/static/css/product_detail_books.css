@@ -1,0 +1,128 @@
+/* =========================
+   Product Detail - Books
+   ========================= */
+
+.section-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+  line-height: 1.6;
+}
+
+/* ---------- Headings ---------- */
+.section-heading {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+/* ---------- Description ---------- */
+.product-description {
+  color: #555;
+  font-size: 0.95rem;
+  background: #fafafa;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border-left: 3px solid #0d6efd;
+}
+
+/* ---------- Highlights ---------- */
+.highlights-section li {
+  margin-bottom: 6px;
+  padding: 8px 10px;
+  background: #f9f9f9;
+  border-radius: 6px;
+}
+
+.highlights-section strong {
+  color: #0d6efd;
+}
+
+/* ---------- Specification List ---------- */
+.spec-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 0.94rem;
+  color: #444;
+}
+
+.spec-list strong {
+  color: #333;
+  width: 45%;
+}
+
+/* ---------- Responsive Fix ---------- */
+@media (max-width: 768px) {
+  .section-card {
+    padding: 15px;
+  }
+
+  .section-heading {
+    font-size: 1rem;
+  }
+
+  .spec-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .spec-list strong {
+    width: auto;
+    margin-bottom: 2px;
+  }
+}
+
+/* ---------- Extra small screens (like iPhone SE) ---------- */
+@media (max-width: 375px) {
+  .section-card {
+    padding: 12px;
+  }
+
+  .product-description {
+    font-size: 0.9rem;
+  }
+
+  .section-heading {
+    font-size: 0.95rem;
+  }
+
+  .spec-list li {
+    font-size: 0.9rem;
+  }
+}
+
+/* 🖼 Control image height consistently */
+.product-image {
+  max-height: 420px;         /* Limit tall images */
+  object-fit: contain;       /* Keep full image visible */
+  width: 100%;
+  display: block;
+  margin: 0 auto;
+}
+
+/* 🧱 Keep the Buy/Add buttons fixed near the product */
+.buy-cart-section {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  padding: 15px 0;
+  border-top: 1px solid #ddd;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* 🛒 Buttons look clean and aligned */
+.buy-cart-section .btn {
+  min-width: 160px;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 10px 18px;
+}

@@ -1,0 +1,285 @@
+/* Product image card */
+.product-image-card {
+  overflow: hidden;
+  position: relative;
+  /* keeps the button inside the card */
+}
+
+/* Wishlist button inside card */
+.wishlist-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background-color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+/* Heart icon */
+.wishlist-btn i {
+  font-size: 15px;
+  transition: color 0.3s ease, transform 0.3s ease;
+  color: gray ;
+}
+
+.wishlist-btn.active i {
+  color: red !important;
+  transform: scale(1.3);
+}
+
+
+.wishlist-btn:hover {
+  transform: scale(1.2);
+}
+
+
+
+/* Buy Now & Add to Cart buttons */
+.buy-now-btn,
+.add-to-cart-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #fff;
+  font-weight: 500;
+  padding: 12px 30px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 255px;
+ 
+  font-size: 16px;
+  transition: all 0.3s ease;
+
+}
+
+.buy-now-btn {
+  background-color: #ff7f0f;
+}
+
+.buy-now-btn:hover {
+  background-color: #e56f0c;
+}
+
+.add-to-cart-btn {
+  background-color: #f5c000;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #e0b500;
+}
+
+.buy-now-btn i,
+.add-to-cart-btn i {
+  color: #fff;
+  font-size: 25px;
+  font-weight: bold;
+}
+.buy-now-btn:hover,
+.add-to-cart-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+/* Make both buttons stay side by side on desktop */
+.buy-cart-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: nowrap;
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* Keep both buttons equal width in desktop view */
+.buy-now-btn,
+.add-to-cart-btn {
+  flex: 1;
+  width: 100%;
+}
+/* -------------------------------
+   Layout Fix — Left and Right
+------------------------------- */
+.container .row {
+  align-items: flex-start !important;
+}
+/* Prevent form from taking full width */
+.cart-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  margin: 0;
+}
+
+
+
+
+/* Fix alignment issue — ensure both sides start evenly */
+.container .row {
+  align-items: flex-start !important;
+}
+
+.col-lg-5,
+.col-lg-7 {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.col-lg-5 img {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Main container for product details */
+.product-detail-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Left side sticky */
+.left-section {
+  position: sticky;
+  top: 2px; /* adjust if navbar overlaps */
+  align-self: flex-start;
+}
+
+/* Right side scrollable */
+.right-section {
+  max-height: 85vh;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+/* Hide scrollbar */
+.right-section::-webkit-scrollbar {
+  width: 6px;
+}
+.right-section::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 4px;
+}
+
+/* Headings — improved visual hierarchy */
+.section-heading {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #212121;
+  border-bottom: 3px solid #f0f0f0;
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+  text-transform: capitalize;
+}
+
+/* Section Card */
+.section-card {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.05);
+}
+
+/* List style */
+.section-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.section-card li {
+  padding: 6px 0;
+  border-bottom: 1px solid #f6f6f6;
+}
+
+.section-card li:last-child {
+  border-bottom: none;
+}
+
+/* Table clean-up */
+.table,
+.table td,
+.table th {
+  border: none !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #fafafa;
+}
+/* -------------------------------
+   Responsive Adjustments
+------------------------------- */
+
+/* Tablet view */
+@media (max-width: 991.98px) {
+  .product-detail-container {
+    flex-direction: column;
+  }
+
+  .left-section {
+    position: static;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .right-section {
+    max-height: unset;
+    overflow-y: visible;
+  }
+
+  .buy-cart-section {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .buy-now-btn,
+  .add-to-cart-btn {
+    flex: 1;
+    font-size: 15px;
+  }
+}
+
+/* Mobile view */
+@media (max-width: 575.98px) {
+  .buy-cart-section {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .buy-now-btn,
+  .add-to-cart-btn {
+    width: 100%;
+    font-size: 14px;
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  .section-heading {
+    font-size: 1.1rem;
+  }
+
+  .section-card {
+    padding: 15px;
+  }
+
+  .wishlist-btn {
+    top: 8px;
+    right: 8px;
+    width: 35px;
+    height: 35px;
+  }
+}

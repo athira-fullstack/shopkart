@@ -1,0 +1,65 @@
+{% extends 'shop/home.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/cart.css' %}">
+
+<div class="container py-5">
+    <h3 class="fw-bold text-primary mb-4 text-center">My Orders</h3>
+
+    {% if orders %}
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            {% for order in orders %}
+            <div class="card mb-3 shadow-sm border-0">
+                <div class="card-body">
+                    <div class="row align-items-center text-center text-sm-start">
+
+                        <!-- 🖼️ Column 1: Product Image -->
+                        <div class="col-12 col-sm-3 col-md-2 mb-2 mb-sm-0 text-center">
+                            <a href="{% url 'product_detail' order.product.id %}">
+                                <img src="{{ order.product.product_image.url }}" 
+                                     alt="{{ order.product.name }}"
+                                     class="img-thumbnail me-3"
+                                     style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">
+                            </a>
+                        </div>
+
+                        <!-- 📄 Column 2: Description -->
+                        <div class="col-12 col-sm-7 col-md-8">
+                            <h5 class="mb-1 text-truncate" style="max-width: 250px;" title="{{ order.product.name }}">
+                                {{ order.product.name }}
+                            </h5>
+                            <p class="card-text fw-bold mb-1">Quantity: {{ order.quantity }}</p>
+                            <p class="card-text fw-bold mb-1">Total: ₹{{ order.total_price }}</p>
+                            <small class="text fw-semibold">Ordered on: {{ order.created_at|date:"M d, Y" }}</small>
+                        </div>
+
+                        <!-- 🟡 Column 3: Status Badge -->
+                        <div class="col-12 col-sm-2 col-md-2 text-sm-end mt-2 mt-sm-0">
+                            <span class="badge
+                                {% if order.status == 'Pending' %} bg-warning text-dark
+                                {% elif order.status == 'Shipped' %} bg-info
+                                {% else %} bg-success
+                                {% endif %}">
+                                {{ order.status }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div> <!-- col-lg-10 -->
+    </div> <!-- row -->
+
+    {% else %}
+    <div class="text-center mt-5">
+        <img src="{% static 'images/empty_orders.png' %}" alt="No Orders" style="max-width: 250px;">
+        <div class="alert alert-warning text-center mt-4">
+            You haven’t placed any orders yet.
+        </div>
+        <a href="{% url 'home' %}" class="btn btn-primary mt-2">Start Shopping</a>
+    </div>
+    {% endif %}
+</div> <!-- container py-5 CLOSED properly before footer -->
+
+{% endblock %}

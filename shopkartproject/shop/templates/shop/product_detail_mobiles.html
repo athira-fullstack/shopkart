@@ -1,0 +1,136 @@
+{% extends 'shop/home.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 pt-3 product-detail-container">
+  <div class="row g-4">
+
+    <!-- LEFT SIDE: Product Image + Buttons -->
+    <div class="col-lg-5 col-md-6 col-12 text-center position-relative left-section">
+      <img src="{{ product.product_image.url }}" class="img-fluid rounded shadow-sm mb-3" alt="{{ product.name }}">
+
+      <button id="wishlistBtn" class="wishlist-btn" data-product-id="{{ product.id }}">
+        <i class="bi {% if is_in_wishlist %}bi-heart-fill text-danger{% else %}bi-heart text-secondary{% endif %}"></i>
+      </button>
+
+
+      <!-- BUY NOW & ADD TO CART Buttons -->
+      <!-- Buy / Cart Buttons -->
+      <div class=" buy-cart-section">
+        <!-- 🔵 Buy Now Form -->
+        <form action="{% url 'buy_now' product.id %}" method="POST" class="me-2">
+          {% csrf_token %}
+          <button type="submit" class="buy-now-btn">
+            <i class="bi bi-bag-fill"></i> BUY NOW
+          </button>
+        </form>
+
+        <!-- ✅ Add to Cart Form -->
+        <form action="{% url 'add_to_cart' product.id %}" method="POST" class="w-100">
+          {% csrf_token %}
+          <button type="submit" class="add-to-cart-btn">
+            <i class="bi bi-cart-plus"></i> Add to Cart
+          </button>
+        </form>
+        <!-- ✅ End of Add to Cart Form -->
+      </div>
+    </div>
+
+
+    <!-- RIGHT SIDE: Product Details and Specifications -->
+    <div class="col-lg-7 col-md-6 col-12 right-section">
+      <div class="bg-white p-3 rounded shadow-sm">
+
+        <!-- Product Name, Rating, Price -->
+        <h4 class="fw-bold">{{ product.name }}</h4>
+        <p class="mb-1">
+          <span class="badge bg-success"><i class="bi bi-star-fill"></i> {{ rating }}</span>
+          <small class="text-muted ms-2">{{ review_count }} Ratings & {{ review_number }} Reviews</small>
+        </p>
+
+        <div class="price-section mb-2">
+          <span class="h4 text-success fw-bold">₹{{ product.selling_price }}</span>
+          <span class="text-muted text-decoration-line-through ms-2">₹{{ original_price }}</span>
+          <span class="text-danger fw-semibold ms-2">{{ offer_percent }}% off</span>
+        </div>
+
+        <p class="text-secondary mb-2">
+          <small>Delivery by <strong>{{ delivery_date }}</strong></small>
+        </p>
+
+        <hr>
+
+        <!-- Highlights -->
+        {% if highlights %}
+        <div class="section-card">
+          <h6 class="section-heading">Highlights</h6>
+          <ul>
+            {% for point in highlights %}
+            <li>{{ point }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+        <!-- Seller -->
+        {% if seller %}
+        <div class="section-card">
+          <p><strong>Seller:</strong> {{ seller }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Product Description -->
+        {% if detailed_description.overview %}
+        <div class="section-card">
+          <h6 class="section-heading">Product Description</h6>
+          <p>{{ detailed_description.overview }}</p>
+
+          {% if detailed_description.extra_features %}
+          <ul>
+            {% for feature in detailed_description.extra_features %}
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>{{ feature }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- Key Specifications -->
+        {% if specs %}
+        <div class="section-card">
+          <h6 class="section-heading">Key Specifications</h6>
+          <div class="spec-list">
+            {% for key, value in specs.items %}
+            <div class="d-flex justify-content-between py-1 border-bottom-light">
+              <span class="text-secondary">{{ key }}</span>
+              <span class="fw-semibold">{{ value }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Technical Sections -->
+        {% if detailed_description.technical_sections %}
+        {% for section_name, section_data in detailed_description.technical_sections.items %}
+        <div class="section-card">
+          <h6 class="section-heading">{{ section_name }}</h6>
+          <div class="spec-list">
+            {% for key, value in section_data.items %}
+            <div class="d-flex justify-content-between py-1 border-bottom-light">
+              <span class="text-secondary">{{ key }}</span>
+              <span class="fw-semibold">{{ value }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="{% static 'css/product_detail.css' %}">
+<script src="{% static 'js/product_detail.js' %}"></script>
+{% endblock %}

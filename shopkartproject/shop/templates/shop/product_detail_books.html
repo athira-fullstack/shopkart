@@ -1,0 +1,55 @@
+{% extends 'shop/product_detail_base.html' %}
+{% load static %}
+
+{% block specifications %}
+<div class="section-card">
+
+  <!-- 📘 Product Description -->
+  <h6 class="section-heading">Book Description</h6>
+  <p class="product-description">
+    {{ product.description|default:"A captivating book that takes readers on an unforgettable journey." }}
+  </p>
+
+  <!-- 🚚 Delivery & Highlights -->
+  <h6 class="section-heading mt-4">Delivery & Highlights</h6>
+  <ul class="list-unstyled spec-list highlights-section">
+    <li><strong>Delivery by:</strong> {{ delivery_date|default:"Tomorrow" }}</li>
+    <li><strong>Highlights:</strong> {{ highlights|default:"Language, Binding, Publisher details" }}</li>
+    <li><strong>Seller:</strong> {{ seller|default:"BookWorld Pvt. Ltd." }}</li>
+  </ul>
+
+  <!-- 📖 General Information -->
+  <h6 class="section-heading mt-4">General Details</h6>
+  <ul class="list-unstyled spec-list">
+    <li><strong>Title:</strong> {{ product.name }}</li>
+    <li><strong>Author:</strong> {{ product.author|default:"Unknown" }}</li>
+    <li><strong>Publisher:</strong> {{ product.publisher|default:"Not specified" }}</li>
+    <li><strong>Language:</strong> {{ product.language|default:"English" }}</li>
+    <li><strong>Binding:</strong> {{ product.binding|default:"Paperback" }}</li>
+    <li><strong>Genre:</strong> {{ product.genre|default:"General" }}</li>
+    <li><strong>Pages:</strong> {{ product.pages|default:"200" }}</li>
+  </ul>
+
+  <!-- ⚙️ Specification Section -->
+  <h6 class="section-heading mt-4">Specifications</h6>
+  <ul class="list-unstyled spec-list">
+    <li><strong>Imprint:</strong> {{ product.imprint|default:"Penguin Books" }}</li>
+    <li><strong>ISBN:</strong> {{ product.isbn|default:"9780143456789" }}</li>
+    <li><strong>Edition:</strong> {{ product.edition|default:"1st Edition" }}</li>
+    <li><strong>Publication Year:</strong> {{ product.publication_year|default:"2023" }}</li>
+  </ul>
+
+  <!-- 🛡️ Warranty Section -->
+  <h6 class="section-heading mt-4">Warranty</h6>
+  <ul class="list-unstyled spec-list">
+    <li><strong>Warranty Summary:</strong> {{ product.warranty|default:"Not applicable for books" }}</li>
+    <li><strong>Covered in Warranty:</strong> {{ product.covered|default:"Manufacturing defect only" }}</li>
+    <li><strong>Not Covered in Warranty:</strong> {{ product.not_covered|default:"Physical damage, torn pages" }}</li>
+  </ul>
+
+</div>
+{% endblock %}
+
+{% block extra_styles %}
+<link rel="stylesheet" href="{% static 'css/product_detail_books.css' %}">
+{% endblock %}

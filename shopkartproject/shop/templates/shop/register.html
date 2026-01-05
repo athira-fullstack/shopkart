@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopkart Registration</title>
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/register.css' %}" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <!-- Logo -->
+    <div class="text-center mt-5">
+        <h2 class="fw-bold logo-text">Shopkart.in</h2>
+    </div>
+
+    <!-- Register Card -->
+    <div class="login-card mx-auto mt-3 bg-white rounded shadow-sm register-card">
+
+        <h4 class="fw-bold mb-3 fs-1">Create Account</h4>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} mt-2" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" id="registerForm">
+            {% csrf_token %}
+
+            <!-- Mobile Number -->
+            <label class="form-label fw-bold mt-3">Mobile Number or Email</label>
+            <input type="text" id="mobile" name="mobile" class="form-control form-control-lg" value="{{ contact }}" readonly>
+
+            <!-- Full Name -->
+            <label class="form-label fw-bold mt-3">Full Name</label>
+            <input type="text" id="name" name="name" class="form-control form-control-lg" placeholder="Enter your full name" required>
+
+            <!-- Password -->
+            <label class="form-label fw-bold mt-3">Password <small>(at least 6 characters)</small></label>
+            <input type="password" id="password" name="password" class="form-control form-control-lg" placeholder="Enter password" required>
+
+            <!-- Password Alert -->
+            <div id="passwordAlert" class="alert alert-danger mt-2 d-none" role="alert">
+                <span class="alert-text">Password must be at least 6 characters long.</span>
+            </div>
+
+            <!-- Create Account Button -->
+            <button type="submit" class="btn btn-warning w-100 btn-lg fw-semibold mt-3 mb-3 create-btn">Create Account</button>
+        </form>
+
+        <hr class="my-4">
+
+        <!-- Already a Customer -->
+        <div class="text-center mt-3">
+            <p class="small already-customer mb-4">Already a customer?</p>
+            <a href="{% url 'login' %}" class="btn btn-outline-secondary w-100 btn-lg sign-in-btn mb-3">Sign in</a>
+        </div>
+
+        <!-- Agreement -->
+        <p class="mt-3 mb-3 small text-muted text-center">
+            By creating an account, you agree to Shopkart’s
+            <a href="#" class="footer-link">Conditions of Use</a> and
+            <a href="#" class="footer-link">Privacy Notice</a>.
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center mt-5 small text-muted">
+        <a href="#" class="text-decoration-none me-3">Conditions of Use</a>
+        <a href="#" class="text-decoration-none me-3">Privacy Notice</a>
+        <a href="#" class="text-decoration-none">Help</a>
+        <p class="mt-2 mb-0">© 2025, Shopkart.in</p>
+    </footer>
+
+    <!-- External JS -->
+    <script src="{% static 'js/register.js' %}"></script>
+</body>
+</html>

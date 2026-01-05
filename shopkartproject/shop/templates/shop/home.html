@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}ShopKart – India’s Convenient Online Store – Shopkart.in{% endblock %}</title>
+
+    {% load static %}
+    <!-- Bootstrap CSS (local) -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+
+
+
+
+</head>
+
+<body>
+    <!-- Common Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+        <div class="container">
+            <!-- Brand -->
+            <a class="navbar-brand fw-bold" href="{% url 'home'%}">ShopKart</a>
+
+            <!-- Mobile menu button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar content -->
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <!-- Search bar -->
+                <form class="d-flex" role="search" method="GET" action="{% url 'search' %}">
+                    <input class="form-control me-2" type="search" name="q"
+                        placeholder="Search for products, brands and more..." aria-label="Search">
+                    <button class="btn btn-outline-success" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </form>
+
+
+                <!-- Right side links -->
+                <ul class="navbar-nav ms-auto mb- mb-lg-0 align-items-center">
+                    <!-- Login / User dropdown -->
+                    <li class="nav-item dropdown mx-2">
+                        {% if request.user.is_authenticated %}
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-circle-user me-2"></i>
+                            <span>Hello, {{ request.user.first_name|default:request.user.username }}</span>
+                        </a>
+                        <ul class="dropdown-menu user-dropdown shadow">
+                            <!-- Dummy items -->
+                            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-user me-2 text-primary"></i> My
+                                    Profile</a></li>
+                            <li><a class="dropdown-item" href="{% url 'orders' %}"><i
+                                        class="fa-solid fa-bag-shopping me-2 text-warning"></i> Orders</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-star me-2 text-success"></i>
+                                    ShopKart Plus Zone</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-coins me-2 text-warning"></i>
+                                    Supercoin Zone</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-ticket me-2 text-danger"></i>
+                                    Coupons</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-gift me-2 text-pink"></i> Gift
+                                    Cards</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-bell me-2 text-info"></i>
+                                    Notifications</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-danger logout-item" href="{% url 'logout' %}">
+                                    <i class="fa-solid fa-right-from-bracket me-2"></i> Logout
+                                </a>
+                            </li>
+                        </ul>
+                        {% else %}
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="{% url 'login' %}"
+                            role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-circle-user me-2"></i>
+                            <span>Login</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="{% url 'login' %}">
+                                    New Customer? <b>Sign Up</b>
+                                </a>
+                            </li>
+                        </ul>
+                        {% endif %}
+                    </li>
+
+                    <!-- Wishlist -->
+                    <li class="nav-item mx-2">
+                        <a class="nav-link" href="{% url 'wishlist' %}">
+                            <i class="fa-regular fa-heart me-1"></i>
+                            <span>Wishlist</span>
+                        </a>
+                    </li>
+
+                    <!-- Cart -->
+                    <li class="nav-item mx-2">
+                        <a class="nav-link" href="{% url 'cart_view' %}">
+                            <i class="fa-solid fa-cart-shopping me-1"></i>
+                            <span>Cart</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ✅ Django Messages (Global Alerts) -->
+
+    <!-- ✅ Beautiful Django Messages (Flipkart-style alerts) -->
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} custom-alert shadow-sm fade show d-flex align-items-center justify-content-between"
+            role="alert" style="border-radius: 12px;">
+            <div>
+                {% if message.tags == "success" %}
+                <i class="bi bi-check-circle-fill me-2 text-success"></i>
+                {% elif message.tags == "warning" %}
+                <i class="bi bi-exclamation-triangle-fill me-2 text-warning"></i>
+                {% elif message.tags == "error" %}
+                <i class="bi bi-x-circle-fill me-2 text-danger"></i>
+                {% else %}
+                <i class="bi bi-info-circle-fill me-2 text-info"></i>
+                {% endif %}
+                {{ message }}
+            </div>
+            <button type="button" class="btn-close ms-2" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+
+    <!-- 🔹 Category Section (Below Navbar, Above Carousel) -->
+    <section class="category-section py-4">
+        <div class="container">
+            <div class="row justify-content-center">
+                {% for category in categories %}
+                <div class=" col-6 col-sm-4 col-md-2 text-center mb-3">
+                    <a href="{% url 'category_products' category.name %}">
+                        <div class="category-card p-2 shadow-sm">
+                            <div class="category-image mb-2">
+                                <img src="{{ category.image.url }}" alt="{{ category.name }}" class="img-fluid rounded">
+                            </div>
+                            <h6 class="category-name">{{ category.name }}</h6>
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Content block -->
+    {% block content %}
+    <!-- Bootstrap Carousel -->
+    <div id="carouselExampleIndicators" class="carousel slide">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
+                aria-label="Slide 0"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+                aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+                aria-label="Slide 2"></button>
+        </div>
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="{% static 'images/home_carousel_2.jpg' %}" class="d-block w-100" alt="Slide 2">
+            </div>
+            <div class="carousel-item">
+                <img src="{% static 'images/home_carousel_3.jpg' %}" class="d-block w-100" alt="Slide 3">
+            </div>
+            <div class="carousel-item">
+                <img src="{% static 'images/home_carousel_4.jpg' %}" class="d-block w-100" alt="Slide 4">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+    <!-- 🔥 Top Deals Section -->
+<section class="product-section py-4">
+  <div class="container">
+    <h4 class="section-title mb-3 fw-bold">🔥 Top Deals</h4>
+    <div class="row g-3">
+      {% for product in top_deals %}
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <a href="{% url 'product_detail' product.id %}" class="text-decoration-none text-dark">
+          <div class="card product-card shadow-sm h-100">
+            <img src="{{ product.product_image.url }}" class="card-img-top product-img" alt="{{ product.name }}">
+            <div class="card-body text-center">
+              <h6 class="product-name">{{ product.name|truncatechars:20 }}</h6>
+              <p class="text-success fw-bold mb-0">₹{{ product.selling_price }}</p>
+              <small class="text-muted text-decoration-line-through">₹{{ product.original_price }}</small>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% empty %}
+      <p>No top deals available right now.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ⭐ Trending Products -->
+<section class="product-section py-4 bg-light">
+  <div class="container">
+    <h4 class="section-title mb-3 fw-bold">⭐ Trending Now</h4>
+    <div class="row g-3">
+      {% for product in trending_products %}
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <a href="{% url 'product_detail' product.id %}" class="text-decoration-none text-dark">
+          <div class="card product-card shadow-sm h-100">
+            <img src="{{ product.product_image.url }}" class="card-img-top product-img" alt="{{ product.name }}">
+            <div class="card-body text-center">
+              <h6 class="product-name">{{ product.name|truncatechars:20 }}</h6>
+              <p class="text-success fw-bold mb-0">₹{{ product.selling_price }}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% empty %}
+      <p>No trending products right now.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 🏠 Home Essentials -->
+<section class="product-section py-4">
+  <div class="container">
+    <h4 class="section-title mb-3 fw-bold">🏠 Top Deals on Home Essentials</h4>
+    <div class="row g-3">
+      {% for product in home_essentials %}
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <a href="{% url 'product_detail' product.id %}" class="text-decoration-none text-dark">
+          <div class="card product-card shadow-sm h-100">
+            <img src="{{ product.product_image.url }}" class="card-img-top product-img" alt="{{ product.name }}">
+            <div class="card-body text-center">
+              <h6 class="product-name">{{ product.name|truncatechars:20 }}</h6>
+              <p class="text-success fw-bold mb-0">₹{{ product.selling_price }}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% empty %}
+      <p>No products found for Home Essentials.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ⚡ Latest Products -->
+<section class="product-section py-4 bg-light">
+  <div class="container">
+    <h4 class="section-title mb-3 fw-bold">⚡ Latest Arrivals</h4>
+    <div class="row g-3">
+      {% for product in latest_products %}
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <a href="{% url 'product_detail' product.id %}" class="text-decoration-none text-dark">
+          <div class="card product-card shadow-sm h-100">
+            <img src="{{ product.product_image.url }}" class="card-img-top product-img" alt="{{ product.name }}">
+            <div class="card-body text-center">
+              <h6 class="product-name">{{ product.name|truncatechars:20 }}</h6>
+              <p class="text-success fw-bold mb-0">₹{{ product.selling_price }}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% empty %}
+      <p>No latest products available.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+    {% endblock %}
+    
+{% include 'shop/footer.html' %}
+
+    
+    <!-- ✅ Bootstrap JS must come before your custom scripts -->
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+   
+   
+</body>
+
+</html>

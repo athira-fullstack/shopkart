@@ -1,0 +1,77 @@
+/* ------------------- SHOPKART FOOTER ------------------- */
+.shopkart-footer {
+  background-color: #0a1931; /* same as navbar color */
+  color: #f5f5f5;
+  padding-top: 60px;
+  padding-bottom: 60px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Section Headings */
+.shopkart-footer h6 {
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Links */
+.shopkart-footer a:hover {
+  color: #ffc107;
+  text-decoration: underline;
+}
+
+/* Divider */
+.shopkart-footer hr {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Social Icons */
+.shopkart-footer .social-icons a {
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.shopkart-footer .social-icons a:hover {
+  color: #ffc107;
+  transform: scale(1.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .shopkart-footer {
+    text-align: center;
+  }
+}
+/* Force footer to take full width always */
+footer,
+.footer-section {
+  width: 100vw !important;         /* Full viewport width */
+  margin-left: calc(50% - 50vw) !important;   /* Removes container margins */
+  background-color: #fff;          /* keep your footer bg */
+  position: relative;
+  left: 0;
+  right: 0;
+}
+
+/* Optional: ensure no extra horizontal scrollbars */
+body {
+  overflow-x: hidden;
+}
+
+/* Force footer full width on orders page */
+footer, .footer-section {
+  width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+}
+/* ✨ Give breathing room above footer */
+body > footer,
+footer {
+  margin-top: 40px;   /* space between content and footer */
+}
+
+/* Optional: prevent double spacing if some pages already have bottom padding */
+main, section, .container {
+  margin-bottom: 0 !important;
+  
+}

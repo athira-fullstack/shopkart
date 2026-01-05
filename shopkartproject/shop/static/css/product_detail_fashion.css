@@ -1,0 +1,140 @@
+/* ------------------- FASHION PAGE STYLING ------------------- */
+
+/* Fix buttons (Buy Now + Add to Cart) in one line */
+.d-flex.gap-3.justify-content-center.flex-wrap {
+  flex-wrap: nowrap !important;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* Adjust if wrapping happens in small screens */
+@media (max-width: 575.98px) {
+  .d-flex.gap-3.justify-content-center.flex-wrap {
+    flex-wrap: wrap !important;
+  }
+}
+
+/* ------------------- SIZE SELECTOR ------------------- */
+.size-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.size-btn {
+  width: 45px;
+  height: 45px;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  background-color: #fff;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.size-btn:hover,
+.size-btn.active {
+  border-color: #2874f0; /* Flipkart blue */
+  color: #2874f0;
+  box-shadow: 0 0 6px rgba(40, 116, 240, 0.3);
+  transform: scale(1.05);
+}
+
+/* ------------------- SPEC LIST STYLE ------------------- */
+.section-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.section-card li {
+  padding: 6px 0;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.section-card li:last-child {
+  border-bottom: none;
+}
+/* General product image settings */
+.product-image {
+  width: 100%;
+  max-height: 420px; /* Default height for medium images */
+  object-fit: contain; /* Keep aspect ratio */
+  display: block;
+  margin: 0 auto;
+  transition: all 0.3s ease;
+  
+}
+
+/* For tall images like fashion or fridge — keep them visible but contained */
+.product-image-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 500px; /* Set visible area height */
+  overflow: hidden;  /* Hide extra tall parts */
+  background-color: #fff;
+  border-radius: 8px;
+  position: relative;
+  margin-bottom: 15px; /* remove any gap below image */
+  
+}
+
+/* When hovering, give slight zoom (optional visual effect) */
+.product-image:hover {
+  transform: scale(1.03);
+}
+
+/* Buy & Cart Buttons neatly aligned */
+.buy-cart-section {
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  margin-top: 0; /* remove top spacing */
+ 
+}
+
+
+/* Make sure both buttons together match image width */
+.buy-now-btn,
+.add-to-cart-btn {
+  flex: 1;              /* both take equal width */
+  max-width: 48%;       /* each half of the image width */
+  min-width: 195px !important;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 10px 15px;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* Small screens: buttons stack vertically */
+@media (max-width: 575px) {
+  .buy-now-btn,
+  .add-to-cart-btn {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  
+}
+
+/* Section heading style */
+.section-heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #212121;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+/* Make sure both image + buttons feel part of one block */
+.left-section {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+}
+

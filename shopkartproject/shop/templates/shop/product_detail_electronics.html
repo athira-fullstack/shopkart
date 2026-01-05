@@ -1,0 +1,70 @@
+{% extends 'shop/product_detail_base.html' %}
+{% load static %}
+
+{% block specifications %}
+<div class="section-card">
+
+  <!-- 🖋️ Product Description -->
+  <h6 class="section-heading">Product Description</h6>
+  <p class="text-secondary mb-2">
+    Experience seamless performance with this advanced electronic device built for reliability, power, and style.
+  </p>
+  <p class="text-secondary mb-2">
+    Ideal for multitasking, productivity, and entertainment — crafted for today’s modern digital life.
+  </p>
+
+  <!-- ⚙️ General Specifications -->
+<h6 class="section-heading mt-4">General</h6>
+<ul class="list-unstyled spec-list">
+  <li class="border-bottom-light py-1"><strong>Brand:</strong> {{ product.brand|default:"TechNova" }}</li>
+  <li class="border-bottom-light py-1"><strong>Model Name:</strong> {{ product.model|default:"TNX-540" }}</li>
+  <li class="border-bottom-light py-1"><strong>Type:</strong> {{ product.type }}</li>
+  <li class="border-bottom-light py-1"><strong>Color:</strong> {{ product.color|default:"Silver" }}</li>
+</ul>
+
+
+  <!-- ⚡ Processor & Memory Features -->
+  <h6 class="section-heading mt-4">Processor & Memory Features</h6>
+  <ul class="list-unstyled spec-list">
+    <li class="border-bottom-light py-1"><strong>Processor:</strong> {{ product.processor|default:"Intel Core i5 12th Gen" }}</li>
+    <li class="border-bottom-light py-1"><strong>RAM:</strong> {{ product.ram|default:"16 GB DDR4" }}</li>
+    <li class="border-bottom-light py-1"><strong>Storage:</strong> {{ product.storage|default:"512 GB SSD" }}</li>
+  </ul>
+
+  <!-- 💻 Display & Audio Features -->
+  <h6 class="section-heading mt-4">Display & Audio Features</h6>
+  <ul class="list-unstyled spec-list">
+    <li class="border-bottom-light py-1"><strong>Display Size:</strong> {{ product.display_size|default:"15.6 inch" }}</li>
+    <li class="border-bottom-light py-1"><strong>Resolution:</strong> {{ product.resolution|default:"1920 x 1080 Pixels" }}</li>
+    <li class="border-bottom-light py-1"><strong>Audio:</strong> {{ product.audio|default:"Dual Speakers with Dolby Audio" }}</li>
+  </ul>
+
+  <!-- 🧠 Operating System -->
+  <h6 class="section-heading mt-4">Operating System</h6>
+  <ul class="list-unstyled spec-list">
+    <li class="border-bottom-light py-1"><strong>OS:</strong> {{ product.operating_system|default:"Windows 11 Home" }}</li>
+    <li class="border-bottom-light py-1"><strong>Pre-installed Software:</strong> {{ product.software|default:"MS Office Home & Student 2021" }}</li>
+  </ul>
+
+  <!-- 🌐 Connectivity Features -->
+  <h6 class="section-heading mt-4">Connectivity Features</h6>
+  <ul class="list-unstyled spec-list">
+    <li class="border-bottom-light py-1"><strong>Wi-Fi:</strong> {{ product.wifi|default:"Wi-Fi 6 (802.11ax)" }}</li>
+    <li class="border-bottom-light py-1"><strong>Bluetooth:</strong> {{ product.bluetooth|default:"Bluetooth 5.2" }}</li>
+    <li class="border-bottom-light py-1"><strong>Ports:</strong> {{ product.ports|default:"2 x USB 3.2, 1 x HDMI, 1 x Type-C" }}</li>
+  </ul>
+
+  <!-- 🛡️ Warranty -->
+  <h6 class="section-heading mt-4">Warranty</h6>
+  <ul class="list-unstyled spec-list">
+    <li class="border-bottom-light py-1"><strong>Warranty Summary:</strong> {{ product.warranty|default:"1 Year Manufacturer Warranty" }}</li>
+    <li class="border-bottom-light py-1"><strong>Covered in Warranty:</strong> {{ product.covered|default:"Manufacturing Defects Only" }}</li>
+    <li class="border-bottom-light py-1"><strong>Not Covered in Warranty:</strong> {{ product.not_covered|default:"Physical or Liquid Damage" }}</li>
+  </ul>
+
+</div>
+{% endblock %}
+
+{% block extra_styles %}
+<link rel="stylesheet" href="{% static 'css/product_detail_electronics.css' %}">
+{% endblock %}
